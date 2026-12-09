@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GetFitCoach – Client Stories</title>
+<meta name="claude:search" content="A one-page website for GetFitCoach, a fitness coaching business, showing client testimonials. Visitors watch an intro video that plays automatically, read up to ten short quotes from coaching clients, each with a photo slot, add several photos with a plus button, jot notes in a notepad under the photos, and tap a button to get in touch. Bold athletic look with a deep navy background and electric lime accents. Similar to a personal trainer landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f3f5ef; --ink:#14213d; --muted:#4a5568; --card:#ffffff; --line:#d9ded0; --accent:#c6f432; --accent-ink:#14213d; --hero:#14213d; --hero-ink:#f3f5ef;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1626; --ink:#eef1e6; --muted:#a9b4c6; --card:#17233b; --line:#2a3956; --accent:#c6f432; --accent-ink:#14213d; --hero:#0a111e; --hero-ink:#eef1e6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1626; --ink:#eef1e6; --muted:#a9b4c6; --card:#17233b; --line:#2a3956; --accent:#c6f432; --accent-ink:#14213d; --hero:#0a111e; --hero-ink:#eef1e6;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow","Helvetica Neue",Arial,sans-serif;line-height:1.55}
+.hero{background:var(--hero);color:var(--hero-ink);padding:56px 22px 64px}
+.wrap{max-width:960px;margin:0 auto}
+.brand{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:26px;letter-spacing:.5px}
+.brand span{color:var(--accent)}
+h1{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:clamp(42px,9vw,84px);line-height:.98;margin:36px 0 16px;max-width:12ch}
+.hero p{font-size:19px;max-width:44ch;margin:0 0 28px;opacity:.9}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:14px 24px;border-radius:999px;text-decoration:none;font-size:17px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:15px;opacity:.85}
+.stats b{font-size:22px;display:block;color:var(--accent)}
+main{padding:56px 22px}
+h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:clamp(32px,6vw,48px);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card:nth-child(2){border-radius:28px 6px 28px 6px}
+.card p{margin:0 0 18px;font-size:18px}
+.who{font-weight:700}
+.goal{color:var(--muted);font-size:15px}
+.tcard{display:flex;flex-direction:column;gap:10px}
+.tcard .avatar{width:88px;height:88px;border-radius:50%;border:2px dashed var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:34px;font-weight:300;cursor:pointer;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.tcard .avatar small{font-size:11px;font-weight:600;margin-top:-2px}
+.tcard .avatar.has{border-style:solid}
+.tcard .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard textarea{min-height:110px;font-size:16px}
+.tcard input[type=text]{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:6px 2px}
+.tcard input.nm{font-weight:700}
+.tcard input.gl{color:var(--muted);font-size:15px}
+.tcard .avatar:focus-visible,.tcard input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.num{font-size:13px;color:var(--muted);font-weight:600}
+.photos{margin-top:56px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(20,33,61,.85);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.add{aspect-ratio:1;border:2px dashed var(--ink);border-radius:12px;background:transparent;color:var(--ink);font-size:42px;font-weight:300;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;font-family:inherit}
+.add small{font-size:13px;font-weight:600}
+.add:focus-visible,.thumb button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.notes{margin-top:24px}
+.notes label{display:block;font-weight:700;margin-bottom:8px}
+textarea{width:100%;min-height:150px;resize:vertical;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:17px}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.vidsec{background:var(--hero);color:var(--hero-ink);padding:28px 22px 8px}
+.vidsec h2{margin:0 0 16px;color:var(--hero-ink)}
+.vframe{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.15)}
+.vframe video{width:100%;height:100%;object-fit:cover;display:none}
+.vframe.ready video{display:block}
+.vpick{position:absolute;inset:0;width:100%;border:0;background:transparent;color:#fff;font:inherit;font-size:18px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.vpick span{font-size:46px;font-weight:300;line-height:1}
+.vframe.ready .vpick{display:none}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:#c6f432;color:#14213d;font-size:28px;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+.vframe.ready .vplay{display:flex}
+.vframe.playing .vplay{opacity:0;transition:opacity .25s}
+.vframe.playing:hover .vplay,.vframe.playing .vplay:focus-visible{opacity:1}
+.vbar{display:none;gap:10px;margin-top:12px;flex-wrap:wrap}
+.vframe.ready + .vbar{display:flex}
+.vbar button{background:rgba(255,255,255,.14);color:var(--hero-ink);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vplay:focus-visible,.vpick:focus-visible,.vbar button:focus-visible{outline:3px solid #c6f432;outline-offset:3px}
+.cta{margin-top:56px;background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:36px 26px}
+.cta h2{margin-bottom:10px}
+.cta p{margin:0 0 20px;font-size:18px}
+.cta .btn{background:#14213d;color:#ffffff}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.cta .btn.wa{background:#075e54;color:#ffffff;border:0;padding:14px 24px}
+.cta .btn.book{background:#ffffff;color:#14213d}
+footer{padding:28px 22px 40px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<section class="vidsec">
+  <div class="wrap">
+    <h2>How I can help you</h2>
+    <div class="vframe" id="vframe">
+      <video id="vid" muted playsinline loop preload="auto"></video>
+      <button class="vpick" id="vpick" type="button"><span>+</span>Add your video</button>
+      <button class="vplay" id="vplay" type="button" aria-label="Play video">▶</button>
+    </div>
+    <div class="vbar">
+      <button id="vsound" type="button">Sound off</button>
+      <button id="vchange" type="button">Change video</button>
+    </div>
+    <input type="file" id="vfile" accept="video/*" hidden>
+  </div>
+</section>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">GetFit<span>Coach</span></div>
+    <h1>Real people. Real results.</h1>
+    <p>Personal coaching built around your schedule, your goals and your pace. Here is what our clients say.</p>
+    <a class="btn" href="https://wa.me/919592810082?text=Hi!%20I%27d%20like%20to%20book%20a%20free%20consultation%20call." target="_blank" rel="noopener">Book a free consultation</a>
+    <div class="stats">
+      <div><b>500+</b>clients coached</div>
+      <div><b>4.9/5</b>average rating</div>
+      <div><b>12 weeks</b>to your first big win</div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>Client stories</h2>
+    <p class="hint" style="margin:-14px 0 20px">Tap a photo circle to add a picture. Type directly into any card to edit it. Text saves on this device.</p>
+    <div class="grid" id="tgrid"></div>
+    <section class="photos" id="photos">
+      <h2>Client photos</h2>
+      <div class="pgrid" id="pgrid">
+        <button class="add" id="addBtn" type="button" aria-label="Add photos">+<small>Add photos</small></button>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+      <p class="hint">Photos stay in this browser tab and are not uploaded. Reloading the page clears them.</p>
+      <div class="notes">
+        <label for="notepad">Notes</label>
+        <textarea id="notepad" placeholder="Write notes about these photos or your clients’ stories here."></textarea>
+        <p class="hint" id="noteStatus">Notes save automatically on this device.</p>
+      </div>
+    </section>
+    <section class="cta" id="join">
+      <h2>Ready to be the next story?</h2>
+      <p>Tell us your goal and we will build a plan for you.</p>
+      <div class="cta-row">
+        <a class="btn book" href="https://wa.me/919592810082?text=Hi!%20I%27d%20like%20to%20book%20a%20free%20consultation%20call." target="_blank" rel="noopener">Book a free consultation</a>
+        <a class="btn" href="tel:+919592810082">Call +91 95928 10082</a>
+        <a class="btn wa" href="https://wa.me/919592810082" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>© 2026 GetFitCoach. These sample testimonials are placeholders; replace them with your own.</footer>
+<script>
+(function(){
+  var grid=document.getElementById('pgrid'),addBtn=document.getElementById('addBtn'),input=document.getElementById('fileInput');
+  addBtn.addEventListener('click',function(){input.click();});
+  input.addEventListener('change',function(){
+    Array.prototype.forEach.call(input.files,function(f){
+      if(!f.type||f.type.indexOf('image/')!==0)return;
+      var url=URL.createObjectURL(f);
+      var box=document.createElement('div');box.className='thumb';
+      var img=document.createElement('img');img.src=url;img.alt=f.name;
+      var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove '+f.name);
+      x.addEventListener('click',function(){URL.revokeObjectURL(url);box.remove();});
+      box.appendChild(img);box.appendChild(x);
+      grid.insertBefore(box,addBtn);
+    });
+    input.value='';
+  });
+  var pad=document.getElementById('notepad'),status=document.getElementById('noteStatus');
+  try{var saved=localStorage.getItem('getfitcoach-notes');if(saved)pad.value=saved;}catch(e){}
+  pad.addEventListener('input',function(){
+    try{localStorage.setItem('getfitcoach-notes',pad.value);status.textContent='Saved.';}
+    catch(e){status.textContent='Notes could not be saved on this device.';}
+  });
+})();
+</script>
+<script>
+(function(){
+  var KEY='getfitcoach-testimonials',grid=document.getElementById('tgrid');
+  var data=[
+    {q:'I had tried gyms before and always quit by February. My coach checked in every week and I finally stuck with it. Down 11 kg and I feel strong.',n:'Priya S.',g:'Goal: lose weight'},
+    {q:'The plan fit around my night shifts. Short workouts, clear meals, no guilt. I added 20 kg to my squat in three months.',n:'Marcus T.',g:'Goal: build strength'},
+    {q:'I started with a 10-minute walk. Six months later I ran my first 10K. Thank you for believing I could.',n:'Elena R.',g:'Goal: run a 10K'}
+  ];
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))data=s;}catch(e){}
+  while(data.length<10)data.push({q:'',n:'',g:''});
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+  data.slice(0,10).forEach(function(d,i){
+    var card=document.createElement('article');card.className='card tcard';
+    var num=document.createElement('div');num.className='num';num.textContent='Testimonial '+(i+1)+' of 10';
+    var av=document.createElement('button');av.type='button';av.className='avatar';av.setAttribute('aria-label','Add photo for testimonial '+(i+1));
+    av.innerHTML='+<small>Photo</small>';
+    var fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.hidden=true;
+    av.addEventListener('click',function(){fi.click();});
+    fi.addEventListener('change',function(){
+      var f=fi.files[0];if(!f||f.indexOf&&0)return;
+      if(!f.type||f.type.indexOf('image/')!==0)return;
+      var url=URL.createObjectURL(f);av.innerHTML='';
+      var img=document.createElement('img');img.src=url;img.alt='Photo for testimonial '+(i+1);
+      av.appendChild(img);av.classList.add('has');fi.value='';
+    });
+    var q=document.createElement('textarea');q.value=d.q;q.placeholder='Write the client\u2019s testimonial here\u2026';q.setAttribute('aria-label','Testimonial '+(i+1)+' text');
+    var n=document.createElement('input');n.type='text';n.className='nm';n.value=d.n;n.placeholder='Client name';n.setAttribute('aria-label','Client name '+(i+1));
+    var g=document.createElement('input');g.type='text';g.className='gl';g.value=d.g;g.placeholder='Goal (for example, lose weight)';g.setAttribute('aria-label','Client goal '+(i+1));
+    q.addEventListener('input',function(){data[i].q=q.value;save();});
+    n.addEventListener('input',function(){data[i].n=n.value;save();});
+    g.addEventListener('input',function(){data[i].g=g.value;save();});
+    [num,av,fi,q,n,g].forEach(function(el){card.appendChild(el);});
+    grid.appendChild(card);
+  });
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('vid'),fr=document.getElementById('vframe'),file=document.getElementById('vfile'),
+      play=document.getElementById('vplay'),snd=document.getElementById('vsound'),cur=null;
+  function pick(){file.click();}
+  document.getElementById('vpick').addEventListener('click',pick);
+  document.getElementById('vchange').addEventListener('click',pick);
+  file.addEventListener('change',function(){
+    var f=file.files[0];
+    if(!f||!f.type||f.type.indexOf('video/')!==0)return;
+    if(cur)URL.revokeObjectURL(cur);
+    cur=URL.createObjectURL(f);
+    v.src=cur;v.muted=true;snd.textContent='Sound off';
+    fr.classList.add('ready');
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+    file.value='';
+  });
+  function sync(){
+    var on=!v.paused;
+    fr.classList.toggle('playing',on);
+    play.textContent=on?'\u275a\u275a':'\u25b6';
+    play.setAttribute('aria-label',on?'Pause video':'Play video');
+  }
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);
+  play.addEventListener('click',function(){
+    if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}
+  });
+  v.addEventListener('click',function(){play.click();});
+  snd.addEventListener('click',function(){
+    v.muted=!v.muted;snd.textContent=v.muted?'Sound off':'Sound on';
+  });
+})();
+</script>
+</body>
+</html>
